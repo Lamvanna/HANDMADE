@@ -69,13 +69,6 @@
             </div>
         </div>
     </header>
-    
-    <script>
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobileMenu');
-            menu.classList.toggle('hidden');
-        }
-    </script>
 
     <!-- Breadcrumb -->
     <div class="bg-white border-b">
@@ -442,58 +435,6 @@
         </div>
     </footer>
 
-    <script>
-        function updateQuantity(itemId, change) {
-            const input = document.getElementById(`qty-${itemId}`);
-            const currentValue = parseInt(input.value);
-            const newValue = Math.max(1, Math.min(10, currentValue + change));
-            input.value = newValue;
-            updateTotal();
-        }
-
-        function removeItem(itemId) {
-            if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?')) {
-                // Remove item logic here
-                updateTotal();
-            }
-        }
-
-        function updateTotal() {
-            // Calculate and update total logic here
-            console.log('Updating total...');
-        }
-
-        function proceedToCheckout() {
-            document.getElementById('checkoutModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeCheckout() {
-            document.getElementById('checkoutModal').classList.add('hidden');
-            document.body.style.overflow = 'auto';
-        }
-
-        function placeOrder() {
-            // Validate form
-            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
-            const termsAccepted = document.querySelector('input[type="checkbox"]').checked;
-            
-            if (!termsAccepted) {
-                alert('Vui lòng đồng ý với điều khoản sử dụng');
-                return;
-            }
-            
-            // Process order
-            alert(`Đặt hàng thành công! Phương thức thanh toán: ${paymentMethod}`);
-            closeCheckout();
-        }
-
-        // Close modal when clicking outside
-        document.getElementById('checkoutModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeCheckout();
-            }
-        });
-    </script>
+    <script src="js/cart.js"></script>
 </body>
 </html>

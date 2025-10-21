@@ -198,29 +198,6 @@
         </div>
     </div>
 
-    <script>
-        const loginTab = document.getElementById('loginTab');
-        const registerTab = document.getElementById('registerTab');
-        const loginForm = document.getElementById('loginForm');
-        const registerForm = document.getElementById('registerForm');
-
-        loginTab.addEventListener('click', () => {
-            loginTab.classList.add('bg-orange-600', 'text-white');
-            loginTab.classList.remove('text-gray-600');
-            registerTab.classList.remove('bg-orange-600', 'text-white');
-            registerTab.classList.add('text-gray-600');
-            loginForm.classList.remove('hidden');
-            registerForm.classList.add('hidden');
-        });
-
-        registerTab.addEventListener('click', () => {
-            registerTab.classList.add('bg-orange-600', 'text-white');
-            registerTab.classList.remove('text-gray-600');
-            loginTab.classList.remove('bg-orange-600', 'text-white');
-            loginTab.classList.add('text-gray-600');
-            registerForm.classList.remove('hidden');
-            loginForm.classList.add('hidden');
-        });
-    </script>
+    <script src="js/login.js"></script>
 </body>
 </html>

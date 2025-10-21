@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -1123,16 +1123,9 @@
         </div>
     </div>
 
-    <script>
-        // Navigation
-        function showSection(sectionName) {
-            // Hide all sections
-            document.querySelectorAll('.section').forEach(section => {
-                section.classList.add('hidden');
-            });
-            
-            // Show selected section
-            document.getElementById(sectionName + '-section').classList.remove('hidden');
+    <script src="js/shop_dashboard.js"></script>
+</body>
+</html>
             
             // Update active nav item
             document.querySelectorAll('aside a').forEach(link => {
@@ -1310,5 +1303,7 @@
             }
         });
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/shop_dashboard.js"></script>
 </body>
 </html>

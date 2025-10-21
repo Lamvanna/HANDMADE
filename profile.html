@@ -69,13 +69,6 @@
             </div>
         </div>
     </header>
-    
-    <script>
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobileMenu');
-            menu.classList.toggle('hidden');
-        }
-    </script>
 
     <!-- Breadcrumb -->
     <div class="bg-white border-b">
@@ -375,16 +368,6 @@
         </div>
     </footer>
 
-    <script>
-        function showTab(tabName) {
-            // Hide all tabs
-            document.querySelectorAll('.tab-content').forEach(tab => {
-                tab.classList.add('hidden');
-            });
-            
-            // Show selected tab
-            document.getElementById(tabName + '-tab').classList.remove('hidden');
-        }
-    </script>
+    <script src="js/profile.js"></script>
 </body>
 </html>
