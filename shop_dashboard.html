@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Cửa Hàng - HandCraft Market</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <i class="fas fa-palette text-orange-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-gray-800">HandCraft Market</span>
+                </a>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-gray-600 hover:text-orange-600 transition-colors">
+                        <i class="fas fa-store text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-orange-600 transition-colors">
+                        <i class="fas fa-bell text-xl"></i>
+                    </a>
+                    <div class="relative">
+                        <button onclick="toggleUserMenu()" class="flex items-center space-x-2 text-gray-700 hover:text-orange-600">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="User" class="w-8 h-8 rounded-full">
+                            <span class="hidden md:block">Handmade by Luna</span>
+                            <i class="fas fa-chevron-down text-sm"></i>
+                        </button>
+                        <div id="userMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 hidden">
+                            <a href="profile.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Thông tin cửa hàng</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Cài đặt</a>
+                            <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Đăng xuất</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white shadow-md min-h-screen">
+            <nav class="mt-8">
+                <div class="px-4 py-2">
+                    <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Tổng quan</h3>
+                </div>
+                <a href="#" onclick="showSection('dashboard')" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-600 border-r-2 border-orange-600 bg-orange-50 text-orange-600">
+                    <i class="fas fa-chart-bar mr-3"></i>
+                    Dashboard
+                </a>
+                
+                <div class="px-4 py-2 mt-4">
+                    <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Quản lý</h3>
+                </div>
+                <a href="#" onclick="showSection('products')" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-600">
+                    <i class="fas fa-box mr-3"></i>
+                    Sản phẩm
+                </a>
+                <a href="#" onclick="showSection('orders')" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-600">
+                    <i class="fas fa-shopping-cart mr-3"></i>
+                    Đơn hàng
+                    <span class="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded-full">3</span>
+                </a>
+                <a href="#" onclick="showSection('reviews')" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-600">
+                    <i class="fas fa-star mr-3"></i>
+                    Đánh giá
+                </a>
+                
+                <div class="px-4 py-2 mt-4">
+                    <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Cửa hàng</h3>
+                </div>
+                <a href="#" onclick="showSection('shop-info')" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-600">
+                    <i class="fas fa-store mr-3"></i>
+                    Thông tin cửa hàng
+                </a>
+                <a href="#" onclick="showSection('analytics')" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-600">
+                    <i class="fas fa-chart-line mr-3"></i>
+                    Thống kê
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="section">
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
+                    <p class="text-gray-600">Chào mừng trở lại, Handmade by Luna!</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Tổng doanh thu</p>
+                                <p class="text-2xl font-bold text-gray-900">15.2M₫</p>
+                                <p class="text-sm text-green-600">+12% so với tháng trước</p>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i class="fas fa-dollar-sign text-green-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Đơn hàng</p>
+                                <p class="text-2xl font-bold text-gray-900">127</p>
+                                <p class="text-sm text-blue-600">+8% so với tháng trước</p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-shopping-cart text-blue-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Sản phẩm</p>
+                                <p class="text-2xl font-bold text-gray-900">45</p>
+                                <p class="text-sm text-orange-600">+3 sản phẩm mới</p>
+                            </div>
+                            <div class="bg-orange-100 p-3 rounded-full">
+                                <i class="fas fa-box text-orange-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Đánh giá</p>
+                                <p class="text-2xl font-bold text-gray-900">4.8</p>
+                                <p class="text-sm text-yellow-600">89 đánh giá</p>
+                            </div>
+                            <div class="bg-yellow-100 p-3 rounded-full">
+                                <i class="fas fa-star text-yellow-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Doanh thu 7 ngày qua</h3>
+                        <div class="h-80">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Sản phẩm bán chạy</h3>
+                        <div class="h-80">
+                            <canvas id="productsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="bg-white rounded-lg shadow-sm">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-semibold text-gray-800">Đơn hàng gần đây</h3>
+                            <a href="#" onclick="showSection('orders')" class="text-orange-600 hover:text-orange-700 font-medium">Xem tất cả</a>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Mã đơn</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Khách hàng</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sản phẩm</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tổng tiền</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Trạng thái</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#DH001</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Nguyễn Thị B</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Vòng tay handmade</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">299.000₫</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">Chờ xác nhận</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="text-orange-600 hover:text-orange-900 mr-2">Xác nhận</button>
+                                        <button class="text-gray-600 hover:text-gray-900">Chi tiết</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#DH002</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Trần Văn C</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Túi xách canvas</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">450.000₫</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">Đang giao</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="text-gray-600 hover:text-gray-900">Chi tiết</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#DH003</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Lê Thị D</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Tranh thêu tay</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">850.000₫</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Hoàn thành</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="text-gray-600 hover:text-gray-900">Chi tiết</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="products-section" class="section hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">Quản lý sản phẩm</h1>
+                        <p class="text-gray-600">Quản lý tất cả sản phẩm trong cửa hàng của bạn</p>
+                    </div>
+                    <button onclick="showAddProductModal()" class="bg-orange-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-orange-700 transition-colors">
+                        <i class="fas fa-plus mr-2"></i>Thêm sản phẩm
+                    </button>
+                </div>
+
+                <!-- Filter and Search -->
+                <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
+                        <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
+                            <div class="relative">
+                                <input type="text" placeholder="Tìm kiếm sản phẩm..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            </div>
+                            <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                <option>Tất cả danh mục</option>
+                                <option>Trang sức</option>
+                                <option>Túi xách</option>
+                                <option>Tranh nghệ thuật</option>
+                                <option>Đồ trang trí</option>
+                            </select>
+                            <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                <option>Tất cả trạng thái</option>
+                                <option>Đang bán</option>
+                                <option>Hết hàng</option>
+                                <option>Ẩn</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button class="p-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+                                <i class="fas fa-th-large"></i>
+                            </button>
+                            <button class="p-2 border border-gray-300 rounded-lg hover:bg-gray-50 bg-orange-50 text-orange-600">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products List -->
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        <input type="checkbox" class="w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sản phẩm</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Danh mục</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Giá</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kho</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Trạng thái</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <input type="checkbox" class="w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=60&h=60&fit=crop" alt="Product" class="w-12 h-12 rounded-lg object-cover">
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Vòng Tay Handmade Vintage</div>
+                                                <div class="text-sm text-gray-500">SKU: VT001</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Trang sức</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">299.000₫</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Đang bán</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="text-blue-600 hover:text-blue-900">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="text-green-600 hover:text-green-900">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="text-red-600 hover:text-red-900">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <input type="checkbox" class="w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1544441893-675973e31985?w=60&h=60&fit=crop" alt="Product" class="w-12 h-12 rounded-lg object-cover">
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Túi Xách Canvas Handmade</div>
+                                                <div class="text-sm text-gray-500">SKU: TX002</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Túi xách</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">450.000₫</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">8</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Đang bán</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="text-blue-600 hover:text-blue-900">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="text-green-600 hover:text-green-900">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="text-red-600 hover:text-red-900">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <input type="checkbox" class="w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=60&h=60&fit=crop" alt="Product" class="w-12 h-12 rounded-lg object-cover">
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">Tranh Thêu Tay Hoa Sen</div>
+                                                <div class="text-sm text-gray-500">SKU: TT003</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Tranh nghệ thuật</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">850.000₫</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600">0</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">Hết hàng</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="text-blue-600 hover:text-blue-900">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="text-green-600 hover:text-green-900">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="text-red-600 hover:text-red-900">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="bg-white px-6 py-3 border-t border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div class="text-sm text-gray-700">
+                                Hiển thị <span class="font-medium">1</span> đến <span class="font-medium">10</span> của <span class="font-medium">45</span> sản phẩm
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-500 hover:bg-gray-50">Trước</button>
+                                <button class="px-3 py-1 bg-orange-600 text-white rounded-md text-sm">1</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-50">2</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-50">3</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-50">Sau</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders-section" class="section hidden">
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Quản lý đơn hàng</h1>
+                    <p class="text-gray-600">Theo dõi và xử lý tất cả đơn hàng của cửa hàng</p>
+                </div>
+
+                <!-- Order Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Chờ xác nhận</p>
+                                <p class="text-2xl font-bold text-yellow-600">3</p>
+                            </div>
+                            <div class="bg-yellow-100 p-3 rounded-full">
+                                <i class="fas fa-clock text-yellow-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Đang giao</p>
+                                <p class="text-2xl font-bold text-blue-600">8</p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-truck text-blue-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Hoàn thành</p>
+                                <p class="text-2xl font-bold text-green-600">116</p>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Đã hủy</p>
+                                <p class="text-2xl font-bold text-red-600">2</p>
+                            </div>
+                            <div class="bg-red-100 p-3 rounded-full">
+                                <i class="fas fa-times text-red-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Filters -->
+                <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
+                        <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
+                            <div class="relative">
+                                <input type="text" placeholder="Tìm kiếm đơn hàng..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            </div>
+                            <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                <option>Tất cả trạng thái</option>
+                                <option>Chờ xác nhận</option>
+                                <option>Đang giao</option>
+                                <option>Hoàn thành</option>
+                                <option>Đã hủy</option>
+                            </select>
+                            <input type="date" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        <button class="bg-orange-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-orange-700 transition-colors">
+                            <i class="fas fa-download mr-2"></i>Xuất Excel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Orders List -->
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Mã đơn</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Khách hàng</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sản phẩm</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ngày đặt</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tổng tiền</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Trạng thái</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#DH001</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">Nguyễn Thị B</div>
+                                        <div class="text-sm text-gray-500">0987654321</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">Vòng tay handmade x1</div>
+                                        <div class="text-sm text-gray-500">+ 2 sản phẩm khác</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">15/12/2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">299.000₫</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">Chờ xác nhận</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="text-green-600 hover:text-green-900">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="text-blue-600 hover:text-blue-900">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="text-red-600 hover:text-red-900">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#DH002</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">Trần Văn C</div>
+                                        <div class="text-sm text-gray-500">0123456789</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">Túi xách canvas x2</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">14/12/2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">900.000₫</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">Đang giao</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="text-blue-600 hover:text-blue-900">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="text-gray-600 hover:text-gray-900">
+                                                <i class="fas fa-truck"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#DH003</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">Lê Thị D</div>
+                                        <div class="text-sm text-gray-500">0909123456</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">Tranh thêu tay x1</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">13/12/2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">850.000₫</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Hoàn thành</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="text-blue-600 hover:text-blue-900">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="text-gray-600 hover:text-gray-900">
+                                                <i class="fas fa-print"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <div id="reviews-section" class="section hidden">
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Đánh giá sản phẩm</h1>
+                    <p class="text-gray-600">Xem và phản hồi đánh giá từ khách hàng</p>
+                </div>
+
+                <!-- Review Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-gray-900 mb-2">4.8</div>
+                            <div class="flex justify-center mb-2">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                            </div>
+                            <p class="text-sm text-gray-600">Đánh giá trung bình</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-gray-900 mb-2">89</div>
+                            <p class="text-sm text-gray-600">Tổng đánh giá</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600 mb-2">87</div>
+                            <p class="text-sm text-gray-600">Đánh giá tích cực</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-600 mb-2">2</div>
+                            <p class="text-sm text-gray-600">Đánh giá tiêu cực</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews List -->
+                <div class="bg-white rounded-lg shadow-sm">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-semibold text-gray-800">Đánh giá gần đây</h3>
+                            <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                <option>Tất cả đánh giá</option>
+                                <option>5 sao</option>
+                                <option>4 sao</option>
+                                <option>3 sao</option>
+                                <option>2 sao</option>
+                                <option>1 sao</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="divide-y divide-gray-200">
+                        <div class="p-6">
+                            <div class="flex items-start space-x-4">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=50&h=50&fit=crop&crop=face" alt="Customer" class="w-12 h-12 rounded-full">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900">Nguyễn Thị Mai</h4>
+                                            <div class="flex items-center mt-1">
+                                                <div class="flex text-yellow-400 mr-2">
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                </div>
+                                                <span class="text-sm text-gray-600">15/12/2024</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm text-gray-500">Vòng tay handmade vintage</span>
+                                    </div>
+                                    <p class="text-gray-700 mt-3">Sản phẩm rất đẹp và chất lượng. Đóng gói cẩn thận, giao hàng nhanh. Tôi rất hài lòng và sẽ mua lại.</p>
+                                    <div class="flex items-center mt-4 space-x-4">
+                                        <button class="text-orange-600 hover:text-orange-700 text-sm font-medium">
+                                            <i class="fas fa-reply mr-1"></i>Phản hồi
+                                        </button>
+                                        <button class="text-gray-600 hover:text-gray-700 text-sm">
+                                            <i class="fas fa-thumbs-up mr-1"></i>Hữu ích (3)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="flex items-start space-x-4">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt="Customer" class="w-12 h-12 rounded-full">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900">Trần Văn Hùng</h4>
+                                            <div class="flex items-center mt-1">
+                                                <div class="flex text-yellow-400 mr-2">
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="far fa-star"></i>
+                                                </div>
+                                                <span class="text-sm text-gray-600">14/12/2024</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm text-gray-500">Túi xách canvas</span>
+                                    </div>
+                                    <p class="text-gray-700 mt-3">Túi đẹp, chất liệu tốt. Tuy nhiên kích thước hơi nhỏ so với mong đợi. Nhìn chung vẫn ổn.</p>
+                                    <div class="mt-4 p-4 bg-orange-50 rounded-lg">
+                                        <div class="flex items-start space-x-3">
+                                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face" alt="Shop" class="w-8 h-8 rounded-full">
+                                            <div class="flex-1">
+                                                <div class="flex items-center space-x-2">
+                                                    <span class="font-medium text-gray-900">Handmade by Luna</span>
+                                                    <span class="text-xs text-gray-500">13/12/2024</span>
+                                                </div>
+                                                <p class="text-sm text-gray-700 mt-1">Cảm ơn anh đã mua hàng! Chúng tôi sẽ cải thiện thông tin kích thước rõ ràng hơn. Anh có thể liên hệ để đổi size phù hợp nhé.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center mt-4 space-x-4">
+                                        <button class="text-gray-600 hover:text-gray-700 text-sm">
+                                            <i class="fas fa-thumbs-up mr-1"></i>Hữu ích (1)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="flex items-start space-x-4">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face" alt="Customer" class="w-12 h-12 rounded-full">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900">Lê Thị Hoa</h4>
+                                            <div class="flex items-center mt-1">
+                                                <div class="flex text-yellow-400 mr-2">
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                </div>
+                                                <span class="text-sm text-gray-600">12/12/2024</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm text-gray-500">Tranh thêu tay</span>
+                                    </div>
+                                    <p class="text-gray-700 mt-3">Tranh thêu rất tinh xảo và đẹp. Màu sắc sống động, khung gỗ chắc chắn. Đáng tiền!</p>
+                                    <div class="flex items-center mt-4 space-x-4">
+                                        <button class="text-orange-600 hover:text-orange-700 text-sm font-medium">
+                                            <i class="fas fa-reply mr-1"></i>Phản hồi
+                                        </button>
+                                        <button class="text-gray-600 hover:text-gray-700 text-sm">
+                                            <i class="fas fa-thumbs-up mr-1"></i>Hữu ích (5)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shop Info Section -->
+            <div id="shop-info-section" class="section hidden">
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Thông tin cửa hàng</h1>
+                    <p class="text-gray-600">Quản lý thông tin và cài đặt cửa hàng của bạn</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Shop Profile -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-6">Thông tin cơ bản</h3>
+                            
+                            <form class="space-y-6">
+                                <div class="flex items-center space-x-6">
+                                    <div class="relative">
+                                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Shop Logo" class="w-24 h-24 rounded-full object-cover">
+                                        <button class="absolute bottom-0 right-0 bg-orange-600 text-white p-2 rounded-full hover:bg-orange-700">
+                                            <i class="fas fa-camera text-sm"></i>
+                                        </button>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Logo cửa hàng</h4>
+                                        <p class="text-sm text-gray-600">Kích thước khuyến nghị: 200x200px</p>
+                                        <button class="mt-2 text-orange-600 hover:text-orange-700 text-sm font-medium">Thay đổi ảnh</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Tên cửa hàng</label>
+                                        <input type="text" value="Handmade by Luna" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Số điện thoại</label>
+                                        <input type="tel" value="0123 456 789" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                    <input type="email" value="luna@handmade.com" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Địa chỉ</label>
+                                    <textarea rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Nhập địa chỉ cửa hàng...">123 Đường ABC, Phường XYZ, Quận 1, TP.HCM</textarea>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Mô tả cửa hàng</label>
+                                    <textarea rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Mô tả về cửa hàng và sản phẩm của bạn...">Chuyên tạo ra những sản phẩm handmade độc đáo và chất lượng cao. Từ trang sức đến đồ trang trí, mỗi sản phẩm đều được làm thủ công với tình yêu và sự tỉ mỉ.</textarea>
+                                </div>
+                                
+                                <div class="flex justify-end space-x-4">
+                                    <button type="button" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors">Hủy</button>
+                                    <button type="submit" class="px-6 py-2 bg-orange-600 text-white rounded-md hover:bg-orange-700 transition-colors">Lưu thay đổi</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Shop Stats -->
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Thống kê cửa hàng</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600">Ngày tham gia:</span>
+                                    <span class="font-medium">15/06/2023</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600">Tổng sản phẩm:</span>
+                                    <span class="font-medium">45</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600">Đã bán:</span>
+                                    <span class="font-medium">127 sản phẩm</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600">Đánh giá:</span>
+                                    <div class="flex items-center space-x-1">
+                                        <span class="font-medium">4.8</span>
+                                        <div class="flex text-yellow-400">
+                                            <i class="fas fa-star text-xs"></i>
+                                            <i class="fas fa-star text-xs"></i>
+                                            <i class="fas fa-star text-xs"></i>
+                                            <i class="fas fa-star text-xs"></i>
+                                            <i class="fas fa-star text-xs"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600">Người theo dõi:</span>
+                                    <span class="font-medium">234</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Trạng thái cửa hàng</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600">Trạng thái:</span>
+                                    <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Đang hoạt động</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600">Xác minh:</span>
+                                    <span class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">Đã xác minh</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600">Cấp độ:</span>
+                                    <span class="px-2 py-1 text-xs font-semibold rounded-full bg-orange-100 text-orange-800">Bạc</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Cài đặt nhanh</h3>
+                            <div class="space-y-3">
+                                <label class="flex items-center">
+                                    <input type="checkbox" checked class="w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                    <span class="ml-3 text-sm text-gray-700">Nhận thông báo đơn hàng mới</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" checked class="w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                    <span class="ml-3 text-sm text-gray-700">Nhận thông báo đánh giá mới</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                    <span class="ml-3 text-sm text-gray-700">Hiển thị số điện thoại công khai</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" checked class="w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                    <span class="ml-3 text-sm text-gray-700">Cho phép khách hàng chat</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analytics-section" class="section hidden">
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Thống kê & Phân tích</h1>
+                    <p class="text-gray-600">Theo dõi hiệu suất kinh doanh của cửa hàng</p>
+                </div>
+
+                <!-- Time Filter -->
+                <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
+                        <div class="flex items-center space-x-4">
+                            <button class="px-4 py-2 bg-orange-600 text-white rounded-lg font-medium">7 ngày</button>
+                            <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium">30 ngày</button>
+                            <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium">3 tháng</button>
+                            <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium">1 năm</button>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <input type="date" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <span class="text-gray-500">đến</span>
+                            <input type="date" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Doanh thu theo thời gian</h3>
+                        <div class="h-80">
+                            <canvas id="analyticsRevenueChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Lượt xem sản phẩm</h3>
+                        <div class="h-80">
+                            <canvas id="analyticsViewsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Top sản phẩm bán chạy</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=40&h=40&fit=crop" alt="Product" class="w-10 h-10 rounded-lg object-cover">
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Vòng tay vintage</p>
+                                    <p class="text-xs text-gray-500">45 đã bán</p>
+                                </div>
+                                <span class="text-sm font-medium text-orange-600">13.4M₫</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <img src="https://images.unsplash.com/photo-1544441893-675973e31985?w=40&h=40&fit=crop" alt="Product" class="w-10 h-10 rounded-lg object-cover">
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Túi xách canvas</p>
+                                    <p class="text-xs text-gray-500">32 đã bán</p>
+                                </div>
+                                <span class="text-sm font-medium text-orange-600">14.4M₫</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=40&h=40&fit=crop" alt="Product" class="w-10 h-10 rounded-lg object-cover">
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Tranh thêu tay</p>
+                                    <p class="text-xs text-gray-500">18 đã bán</p>
+                                </div>
+                                <span class="text-sm font-medium text-orange-600">15.3M₫</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Nguồn khách hàng</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">Tìm kiếm trực tiếp</span>
+                                <span class="text-sm font-medium">45%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-orange-600 h-2 rounded-full" style="width: 45%"></div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">Mạng xã hội</span>
+                                <span class="text-sm font-medium">30%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full" style="width: 30%"></div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">Giới thiệu</span>
+                                <span class="text-sm font-medium">25%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 25%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Thống kê khách hàng</h3>
+                        <div class="space-y-4">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-gray-900">234</div>
+                                <p class="text-sm text-gray-600">Khách hàng mới</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-orange-600">89</div>
+                                <p class="text-sm text-gray-600">Khách hàng quay lại</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-green-600">38%</div>
+                                <p class="text-sm text-gray-600">Tỷ lệ quay lại</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-2xl w-full max-h-screen overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Thêm sản phẩm mới</h2>
+                        <button onclick="closeAddProductModal()" class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Tên sản phẩm *</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Nhập tên sản phẩm...">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">SKU</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Mã sản phẩm...">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Danh mục *</label>
+                            <select required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                <option value="">Chọn danh mục</option>
+                                <option value="jewelry">Trang sức</option>
+                                <option value="bags">Túi xách</option>
+                                <option value="art">Tranh nghệ thuật</option>
+                                <option value="decor">Đồ trang trí</option>
+                                <option value="clothing">Quần áo</option>
+                                <option value="accessories">Phụ kiện</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Mô tả sản phẩm</label>
+                            <textarea rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Mô tả chi tiết về sản phẩm..."></textarea>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Giá bán *</label>
+                                <input type="number" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="0">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Giá gốc</label>
+                                <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="0">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Số lượng *</label>
+                                <input type="number" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="0">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Hình ảnh sản phẩm</label>
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                                <p class="text-gray-600 mb-2">Kéo thả ảnh vào đây hoặc</p>
+                                <button type="button" class="text-orange-600 hover:text-orange-700 font-medium">Chọn file</button>
+                                <p class="text-xs text-gray-500 mt-2">PNG, JPG, GIF tối đa 10MB</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <label class="flex items-center">
+                                <input type="checkbox" checked class="w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                <span class="ml-2 text-sm text-gray-700">Hiển thị sản phẩm</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                <span class="ml-2 text-sm text-gray-700">Sản phẩm nổi bật</span>
+                            </label>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-4">
+                            <button type="button" onclick="closeAddProductModal()" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors">Hủy</button>
+                            <button type="submit" class="px-6 py-2 bg-orange-600 text-white rounded-md hover:bg-orange-700 transition-colors">Thêm sản phẩm</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.remove('hidden');
+            
+            // Update active nav item
+            document.querySelectorAll('aside a').forEach(link => {
+                link.classList.remove('border-r-2', 'border-orange-600', 'bg-orange-50', 'text-orange-600');
+                link.classList.add('text-gray-700');
+            });
+            
+            event.target.classList.add('border-r-2', 'border-orange-600', 'bg-orange-50', 'text-orange-600');
+            event.target.classList.remove('text-gray-700');
+        }
+
+        function toggleUserMenu() {
+            const menu = document.getElementById('userMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function showAddProductModal() {
+            document.getElementById('addProductModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAddProductModal() {
+            document.getElementById('addProductModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modals when clicking outside
+        document.getElementById('addProductModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAddProductModal();
+            }
+        });
+
+        // Close user menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const userMenu = document.getElementById('userMenu');
+            const userButton = e.target.closest('button');
+            
+            if (!userButton || !userButton.onclick || userButton.onclick.toString().indexOf('toggleUserMenu') === -1) {
+                userMenu.classList.add('hidden');
+            }
+        });
+
+        // Initialize charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
+                    datasets: [{
+                        label: 'Doanh thu (₫)',
+                        data: [1200000, 1900000, 800000, 2100000, 1600000, 2400000, 1800000],
+                        borderColor: 'rgb(234, 88, 12)',
+                        backgroundColor: 'rgba(234, 88, 12, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value.toLocaleString('vi-VN') + '₫';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Products Chart
+            const productsCtx = document.getElementById('productsChart').getContext('2d');
+            new Chart(productsCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Vòng tay', 'Túi xách', 'Tranh thêu', 'Khác'],
+                    datasets: [{
+                        data: [45, 32, 18, 12],
+                        backgroundColor: [
+                            'rgb(234, 88, 12)',
+                            'rgb(59, 130, 246)',
+                            'rgb(16, 185, 129)',
+                            'rgb(156, 163, 175)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // Analytics Revenue Chart
+            const analyticsRevenueCtx = document.getElementById('analyticsRevenueChart')?.getContext('2d');
+            if (analyticsRevenueCtx) {
+                new Chart(analyticsRevenueCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
+                        datasets: [{
+                            label: 'Doanh thu',
+                            data: [1200000, 1900000, 800000, 2100000, 1600000, 2400000, 1800000],
+                            backgroundColor: 'rgba(234, 88, 12, 0.8)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value.toLocaleString('vi-VN') + '₫';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Analytics Views Chart
+            const analyticsViewsCtx = document.getElementById('analyticsViewsChart')?.getContext('2d');
+            if (analyticsViewsCtx) {
+                new Chart(analyticsViewsCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
+                        datasets: [{
+                            label: 'Lượt xem',
+                            data: [120, 190, 80, 210, 160, 240, 180],
+                            borderColor: 'rgb(59, 130, 246)',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

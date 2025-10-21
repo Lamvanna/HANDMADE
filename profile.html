@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang cá nhân - HandCraft Market</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-2">
+                    <i class="fas fa-palette text-orange-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-gray-800">HandCraft Market</span>
+                </a>
+                
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-lg mx-8">
+                    <div class="relative w-full">
+                        <input type="text" placeholder="Tìm kiếm sản phẩm handmade..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        <button class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-orange-600 text-white px-4 py-1 rounded-md hover:bg-orange-700 transition-colors">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden lg:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-orange-600 transition-colors">Trang chủ</a>
+                    <a href="product.html" class="text-gray-700 hover:text-orange-600 transition-colors">Sản phẩm</a>
+                    <a href="shop_dashboard.html" class="text-gray-700 hover:text-orange-600 transition-colors">Bán hàng</a>
+                    <div class="flex items-center space-x-4">
+                        <a href="cart.html" class="relative text-gray-700 hover:text-orange-600 transition-colors">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                            <span class="absolute -top-2 -right-2 bg-orange-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </a>
+                        <a href="profile.html" class="text-orange-600">
+                            <i class="fas fa-user text-xl"></i>
+                        </a>
+                        <a href="login.html" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">Đăng nhập</a>
+                    </div>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t">
+            <div class="container mx-auto px-4 py-4">
+                <div class="mb-4">
+                    <input type="text" placeholder="Tìm kiếm..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                </div>
+                <nav class="space-y-2">
+                    <a href="index.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Trang chủ</a>
+                    <a href="product.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Sản phẩm</a>
+                    <a href="shop_dashboard.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Bán hàng</a>
+                    <a href="cart.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Giỏ hàng (3)</a>
+                    <a href="profile.html" class="block py-2 text-orange-600 font-semibold">Tài khoản</a>
+                    <a href="login.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Đăng nhập</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+
+    <!-- Breadcrumb -->
+    <div class="bg-white border-b">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <nav class="flex text-sm text-gray-600">
+                <a href="index.html" class="hover:text-orange-600">Trang chủ</a>
+                <span class="mx-2">/</span>
+                <span class="text-gray-800">Trang cá nhân</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-6">
+            <!-- Sidebar -->
+            <aside class="lg:w-64">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="text-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=face" alt="User avatar" class="w-24 h-24 rounded-full mx-auto mb-3 object-cover border-4 border-orange-100">
+                        <h3 class="font-semibold text-gray-800">Nguyễn Thị Lan</h3>
+                        <p class="text-sm text-gray-500">lan.nguyen@email.com</p>
+                    </div>
+                    
+                    <nav class="space-y-2">
+                        <a href="#" onclick="showTab('info')" class="flex items-center px-4 py-2 text-gray-700 hover:bg-orange-50 hover:text-orange-600 rounded-lg transition-colors">
+                            <i class="fas fa-user mr-3"></i>
+                            Thông tin cá nhân
+                        </a>
+                        <a href="orders.html" class="flex items-center px-4 py-2 text-gray-700 hover:bg-orange-50 hover:text-orange-600 rounded-lg transition-colors">
+                            <i class="fas fa-shopping-bag mr-3"></i>
+                            Đơn hàng của tôi
+                        </a>
+                        <a href="#" onclick="showTab('favorites')" class="flex items-center px-4 py-2 text-gray-700 hover:bg-orange-50 hover:text-orange-600 rounded-lg transition-colors">
+                            <i class="fas fa-heart mr-3"></i>
+                            Yêu thích
+                        </a>
+                        <a href="#" onclick="showTab('addresses')" class="flex items-center px-4 py-2 text-gray-700 hover:bg-orange-50 hover:text-orange-600 rounded-lg transition-colors">
+                            <i class="fas fa-map-marker-alt mr-3"></i>
+                            Địa chỉ
+                        </a>
+                        <a href="#" onclick="showTab('password')" class="flex items-center px-4 py-2 text-gray-700 hover:bg-orange-50 hover:text-orange-600 rounded-lg transition-colors">
+                            <i class="fas fa-lock mr-3"></i>
+                            Đổi mật khẩu
+                        </a>
+                        <a href="shop_dashboard.html" class="flex items-center px-4 py-2 text-gray-700 hover:bg-orange-50 hover:text-orange-600 rounded-lg transition-colors">
+                            <i class="fas fa-store mr-3"></i>
+                            Trở thành người bán
+                        </a>
+                        <a href="login.html" class="flex items-center px-4 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+                            <i class="fas fa-sign-out-alt mr-3"></i>
+                            Đăng xuất
+                        </a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="flex-1">
+                <!-- Profile Info Tab -->
+                <div id="info-tab" class="tab-content">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-6">Thông tin cá nhân</h2>
+                        
+                        <form class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Họ và tên</label>
+                                    <input type="text" value="Nguyễn Thị Lan" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                    <input type="email" value="lan.nguyen@email.com" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" disabled>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Số điện thoại</label>
+                                    <input type="tel" value="0123 456 789" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Ngày sinh</label>
+                                    <input type="date" value="1995-05-15" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Giới tính</label>
+                                <div class="flex gap-4">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="gender" value="female" checked class="mr-2">
+                                        <span>Nữ</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="gender" value="male" class="mr-2">
+                                        <span>Nam</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="gender" value="other" class="mr-2">
+                                        <span>Khác</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Địa chỉ</label>
+                                <textarea rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">123 Nguyễn Huệ, Quận 1, TP.HCM</textarea>
+                            </div>
+                            
+                            <div class="flex justify-end gap-4">
+                                <button type="button" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                                    Hủy
+                                </button>
+                                <button type="submit" class="px-6 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors">
+                                    Lưu thay đổi
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Favorites Tab -->
+                <div id="favorites-tab" class="tab-content hidden">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-6">Sản phẩm yêu thích</h2>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <a href="product_detail.html" class="bg-white border rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+                                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&h=200&fit=crop" alt="Product" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <h3 class="font-semibold text-gray-800 mb-2">Vòng tay đá tự nhiên</h3>
+                                    <p class="text-lg font-bold text-orange-600 mb-2">299.000đ</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center text-yellow-500">
+                                            <i class="fas fa-star text-xs"></i>
+                                            <span class="text-sm text-gray-600 ml-1">4.8</span>
+                                        </div>
+                                        <button class="text-red-600 hover:text-red-700">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </a>
+                            
+                            <a href="product_detail.html" class="bg-white border rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+                                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&h=200&fit=crop" alt="Product" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <h3 class="font-semibold text-gray-800 mb-2">Túi xách da thủ công</h3>
+                                    <p class="text-lg font-bold text-orange-600 mb-2">1.250.000đ</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center text-yellow-500">
+                                            <i class="fas fa-star text-xs"></i>
+                                            <span class="text-sm text-gray-600 ml-1">4.9</span>
+                                        </div>
+                                        <button class="text-red-600 hover:text-red-700">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Addresses Tab -->
+                <div id="addresses-tab" class="tab-content hidden">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-bold text-gray-800">Địa chỉ giao hàng</h2>
+                            <button class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">
+                                <i class="fas fa-plus mr-2"></i>Thêm địa chỉ
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="border rounded-lg p-4">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <h3 class="font-semibold text-gray-800">Nguyễn Thị Lan</h3>
+                                            <span class="px-2 py-1 bg-orange-100 text-orange-600 text-xs rounded">Mặc định</span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 mb-1">0123 456 789</p>
+                                        <p class="text-sm text-gray-600">123 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP.HCM</p>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="text-blue-600 hover:text-blue-700">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="text-red-600 hover:text-red-700">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="border rounded-lg p-4">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <h3 class="font-semibold text-gray-800 mb-2">Nguyễn Thị Lan</h3>
+                                        <p class="text-sm text-gray-600 mb-1">0987 654 321</p>
+                                        <p class="text-sm text-gray-600">456 Lê Lợi, Phường Bến Thành, Quận 1, TP.HCM</p>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="text-blue-600 hover:text-blue-700">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="text-red-600 hover:text-red-700">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Change Password Tab -->
+                <div id="password-tab" class="tab-content hidden">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-6">Đổi mật khẩu</h2>
+                        
+                        <form class="space-y-4 max-w-md">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Mật khẩu hiện tại</label>
+                                <input type="password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Mật khẩu mới</label>
+                                <input type="password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Xác nhận mật khẩu mới</label>
+                                <input type="password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            </div>
+                            
+                            <div class="flex justify-end gap-4">
+                                <button type="button" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                                    Hủy
+                                </button>
+                                <button type="submit" class="px-6 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors">
+                                    Đổi mật khẩu
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-palette text-orange-600 text-2xl"></i>
+                        <span class="text-xl font-bold">HandCraft Market</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Sàn thương mại điện tử hàng đầu cho các sản phẩm handmade chất lượng cao tại Việt Nam.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Mua sắm</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="product.html" class="hover:text-orange-600 transition-colors">Trang sức</a></li>
+                        <li><a href="product.html" class="hover:text-orange-600 transition-colors">Túi xách</a></li>
+                        <li><a href="product.html" class="hover:text-orange-600 transition-colors">Tranh vẽ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Hỗ trợ</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Trung tâm trợ giúp</a></li>
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Chính sách đổi trả</a></li>
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Liên hệ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Người bán</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="shop_dashboard.html" class="hover:text-orange-600 transition-colors">Đăng ký bán hàng</a></li>
+                        <li><a href="shop_dashboard.html" class="hover:text-orange-600 transition-colors">Trung tâm người bán</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 HandCraft Market. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

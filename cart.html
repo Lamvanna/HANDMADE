@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng - HandCraft Market</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-2">
+                    <i class="fas fa-palette text-orange-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-gray-800">HandCraft Market</span>
+                </a>
+                
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-lg mx-8">
+                    <div class="relative w-full">
+                        <input type="text" placeholder="Tìm kiếm sản phẩm handmade..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        <button class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-orange-600 text-white px-4 py-1 rounded-md hover:bg-orange-700 transition-colors">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden lg:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-orange-600 transition-colors">Trang chủ</a>
+                    <a href="product.html" class="text-gray-700 hover:text-orange-600 transition-colors">Sản phẩm</a>
+                    <a href="shop_dashboard.html" class="text-gray-700 hover:text-orange-600 transition-colors">Bán hàng</a>
+                    <div class="flex items-center space-x-4">
+                        <a href="cart.html" class="relative text-orange-600">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                            <span class="absolute -top-2 -right-2 bg-orange-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </a>
+                        <a href="profile.html" class="text-gray-700 hover:text-orange-600 transition-colors">
+                            <i class="fas fa-user text-xl"></i>
+                        </a>
+                        <a href="login.html" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">Đăng nhập</a>
+                    </div>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t">
+            <div class="container mx-auto px-4 py-4">
+                <div class="mb-4">
+                    <input type="text" placeholder="Tìm kiếm..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                </div>
+                <nav class="space-y-2">
+                    <a href="index.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Trang chủ</a>
+                    <a href="product.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Sản phẩm</a>
+                    <a href="shop_dashboard.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Bán hàng</a>
+                    <a href="cart.html" class="block py-2 text-orange-600 font-semibold">Giỏ hàng (3)</a>
+                    <a href="profile.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Tài khoản</a>
+                    <a href="login.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Đăng nhập</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+
+    <!-- Breadcrumb -->
+    <div class="bg-white border-b">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <nav class="flex text-sm text-gray-600">
+                <a href="index.html" class="hover:text-orange-600">Trang chủ</a>
+                <span class="mx-2">/</span>
+                <span class="text-gray-800">Giỏ hàng</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Cart Content -->
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Cart Items -->
+            <div class="flex-1">
+                <div class="bg-white rounded-lg shadow-sm">
+                    <div class="p-6 border-b border-gray-200">
+                        <h1 class="text-2xl font-bold text-gray-800">Giỏ hàng của bạn</h1>
+                        <p class="text-gray-600 mt-1">Bạn có 3 sản phẩm trong giỏ hàng</p>
+                    </div>
+                    
+                    <!-- Cart Item 1 -->
+                    <div class="p-6 border-b border-gray-100">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                            <div class="flex items-center space-x-4 flex-1">
+                                <input type="checkbox" checked class="w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=100&h=100&fit=crop" alt="Product" class="w-20 h-20 object-cover rounded-lg">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-800">Vòng Tay Handmade Vintage Đá Tự Nhiên</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Màu: Vàng amber | Size: S (16cm)</p>
+                                    <p class="text-sm text-gray-600">Shop: <span class="text-orange-600">Handmade by Luna</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between w-full sm:w-auto space-x-4">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-lg font-bold text-orange-600">299.000₫</span>
+                                    <span class="text-sm text-gray-500 line-through">399.000₫</span>
+                                </div>
+                                
+                                <div class="flex items-center border border-gray-300 rounded-md">
+                                    <button class="px-3 py-1 text-gray-600 hover:text-orange-600" onclick="updateQuantity(1, -1)">-</button>
+                                    <input type="number" id="qty-1" value="1" min="1" max="10" class="w-12 text-center border-0 focus:outline-none">
+                                    <button class="px-3 py-1 text-gray-600 hover:text-orange-600" onclick="updateQuantity(1, 1)">+</button>
+                                </div>
+                                
+                                <button class="text-red-500 hover:text-red-700 p-2" onclick="removeItem(1)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cart Item 2 -->
+                    <div class="p-6 border-b border-gray-100">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                            <div class="flex items-center space-x-4 flex-1">
+                                <input type="checkbox" checked class="w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                <img src="https://images.unsplash.com/photo-1544441893-675973e31985?w=100&h=100&fit=crop" alt="Product" class="w-20 h-20 object-cover rounded-lg">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-800">Túi Xách Canvas Handmade</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Màu: Be tự nhiên | Size: M</p>
+                                    <p class="text-sm text-gray-600">Shop: <span class="text-orange-600">Eco Craft Store</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between w-full sm:w-auto space-x-4">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-lg font-bold text-orange-600">450.000₫</span>
+                                </div>
+                                
+                                <div class="flex items-center border border-gray-300 rounded-md">
+                                    <button class="px-3 py-1 text-gray-600 hover:text-orange-600" onclick="updateQuantity(2, -1)">-</button>
+                                    <input type="number" id="qty-2" value="2" min="1" max="10" class="w-12 text-center border-0 focus:outline-none">
+                                    <button class="px-3 py-1 text-gray-600 hover:text-orange-600" onclick="updateQuantity(2, 1)">+</button>
+                                </div>
+                                
+                                <button class="text-red-500 hover:text-red-700 p-2" onclick="removeItem(2)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cart Item 3 -->
+                    <div class="p-6">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                            <div class="flex items-center space-x-4 flex-1">
+                                <input type="checkbox" checked class="w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=100&h=100&fit=crop" alt="Product" class="w-20 h-20 object-cover rounded-lg">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-800">Tranh Thêu Tay Hoa Sen</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Kích thước: 30x40cm | Khung gỗ</p>
+                                    <p class="text-sm text-gray-600">Shop: <span class="text-orange-600">Art & Craft Studio</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between w-full sm:w-auto space-x-4">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-lg font-bold text-orange-600">850.000₫</span>
+                                </div>
+                                
+                                <div class="flex items-center border border-gray-300 rounded-md">
+                                    <button class="px-3 py-1 text-gray-600 hover:text-orange-600" onclick="updateQuantity(3, -1)">-</button>
+                                    <input type="number" id="qty-3" value="1" min="1" max="10" class="w-12 text-center border-0 focus:outline-none">
+                                    <button class="px-3 py-1 text-gray-600 hover:text-orange-600" onclick="updateQuantity(3, 1)">+</button>
+                                </div>
+                                
+                                <button class="text-red-500 hover:text-red-700 p-2" onclick="removeItem(3)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Continue Shopping -->
+                <div class="mt-6">
+                    <a href="#" class="inline-flex items-center text-orange-600 hover:text-orange-700 font-medium">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Tiếp tục mua sắm
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="lg:w-96">
+                <div class="bg-white rounded-lg shadow-sm sticky top-24">
+                    <div class="p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4">Tổng đơn hàng</h2>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-gray-600">
+                                <span>Tạm tính (4 sản phẩm):</span>
+                                <span>1.599.000₫</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Giảm giá:</span>
+                                <span class="text-green-600">-100.000₫</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Phí vận chuyển:</span>
+                                <span class="text-green-600">Miễn phí</span>
+                            </div>
+                            <div class="border-t pt-3">
+                                <div class="flex justify-between text-lg font-bold text-gray-800">
+                                    <span>Tổng cộng:</span>
+                                    <span class="text-orange-600">1.499.000₫</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Voucher -->
+                        <div class="mb-6">
+                            <div class="flex space-x-2">
+                                <input type="text" placeholder="Mã giảm giá" class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+                                <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-colors">
+                                    Áp dụng
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Checkout Button -->
+                        <button onclick="proceedToCheckout()" class="w-full bg-orange-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-orange-700 transition-colors mb-4">
+                            Tiến hành thanh toán
+                        </button>
+                        
+                        <!-- Payment Methods -->
+                        <div class="text-center">
+                            <p class="text-sm text-gray-600 mb-3">Phương thức thanh toán</p>
+                            <div class="flex justify-center space-x-3">
+                                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=40&h=25&fit=crop" alt="Visa" class="h-6 rounded border">
+                                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=40&h=25&fit=crop" alt="Mastercard" class="h-6 rounded border">
+                                <div class="h-6 w-10 bg-blue-600 rounded flex items-center justify-center text-white text-xs font-bold">VNP</div>
+                                <div class="h-6 w-10 bg-pink-500 rounded flex items-center justify-center text-white text-xs font-bold">MM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security Info -->
+                <div class="mt-6 bg-green-50 border border-green-200 rounded-lg p-4">
+                    <div class="flex items-center space-x-2 text-green-700">
+                        <i class="fas fa-shield-alt"></i>
+                        <span class="font-medium">Mua sắm an toàn</span>
+                    </div>
+                    <p class="text-sm text-green-600 mt-1">Thông tin của bạn được bảo mật với SSL 256-bit</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-2xl w-full max-h-screen overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Thanh toán</h2>
+                        <button onclick="closeCheckout()" class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Shipping Address -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Địa chỉ giao hàng</h3>
+                        <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800">Nguyễn Văn A</p>
+                                    <p class="text-gray-600">0123 456 789</p>
+                                    <p class="text-gray-600">123 Đường ABC, Phường XYZ, Quận 1, TP.HCM</p>
+                                </div>
+                                <button class="text-orange-600 hover:text-orange-700 font-medium">Thay đổi</button>
+                            </div>
+                        </div>
+                        <button class="text-orange-600 hover:text-orange-700 font-medium">
+                            <i class="fas fa-plus mr-2"></i>Thêm địa chỉ mới
+                        </button>
+                    </div>
+                    
+                    <!-- Payment Method -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Phương thức thanh toán</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <input type="radio" name="payment" value="cod" checked class="w-4 h-4 text-orange-600 border-gray-300 focus:ring-orange-500">
+                                <div class="ml-3 flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-medium text-gray-800">Thanh toán khi nhận hàng (COD)</span>
+                                        <i class="fas fa-truck text-gray-400"></i>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Thanh toán bằng tiền mặt khi nhận hàng</p>
+                                </div>
+                            </label>
+                            
+                            <label class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <input type="radio" name="payment" value="vnpay" class="w-4 h-4 text-orange-600 border-gray-300 focus:ring-orange-500">
+                                <div class="ml-3 flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-medium text-gray-800">VNPay</span>
+                                        <div class="h-6 w-12 bg-blue-600 rounded flex items-center justify-center text-white text-xs font-bold">VNP</div>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Thanh toán qua ví điện tử VNPay</p>
+                                </div>
+                            </label>
+                            
+                            <label class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <input type="radio" name="payment" value="momo" class="w-4 h-4 text-orange-600 border-gray-300 focus:ring-orange-500">
+                                <div class="ml-3 flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-medium text-gray-800">Ví MoMo</span>
+                                        <div class="h-6 w-12 bg-pink-500 rounded flex items-center justify-center text-white text-xs font-bold">MM</div>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Thanh toán qua ví điện tử MoMo</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Order Summary -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Chi tiết đơn hàng</h3>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Tạm tính:</span>
+                                    <span class="text-gray-800">1.599.000₫</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Giảm giá:</span>
+                                    <span class="text-green-600">-100.000₫</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Phí vận chuyển:</span>
+                                    <span class="text-green-600">Miễn phí</span>
+                                </div>
+                                <div class="border-t pt-2 mt-2">
+                                    <div class="flex justify-between font-bold text-lg">
+                                        <span class="text-gray-800">Tổng cộng:</span>
+                                        <span class="text-orange-600">1.499.000₫</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Terms -->
+                    <div class="mb-6">
+                        <label class="flex items-start space-x-3">
+                            <input type="checkbox" checked class="w-4 h-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500 mt-1">
+                            <span class="text-sm text-gray-600">
+                                Tôi đồng ý với 
+                                <a href="#" class="text-orange-600 hover:text-orange-700">Điều khoản sử dụng</a> 
+                                và 
+                                <a href="#" class="text-orange-600 hover:text-orange-700">Chính sách bảo mật</a> 
+                                của HandCraft Market
+                            </span>
+                        </label>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="flex space-x-4">
+                        <button onclick="closeCheckout()" class="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors">
+                            Quay lại
+                        </button>
+                        <button onclick="placeOrder()" class="flex-1 px-6 py-3 bg-orange-600 text-white rounded-lg font-semibold hover:bg-orange-700 transition-colors">
+                            Đặt hàng
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-palette text-orange-600 text-2xl"></i>
+                        <span class="text-xl font-bold">HandCraft Market</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Nền tảng thương mại điện tử hàng đầu cho các sản phẩm handmade chất lượng cao tại Việt Nam.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Liên kết nhanh</h3>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Về chúng tôi</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Điều khoản sử dụng</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Chính sách bảo mật</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Hướng dẫn mua hàng</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Hỗ trợ khách hàng</h3>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Trung tâm hỗ trợ</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Chính sách đổi trả</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Phương thức thanh toán</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition-colors">Vận chuyển</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Liên hệ</h3>
+                    <div class="space-y-2 text-sm text-gray-300">
+                        <p><i class="fas fa-phone mr-2"></i>1900 1234</p>
+                        <p><i class="fas fa-envelope mr-2"></i>support@handcraftmarket.vn</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>123 Đường ABC, Quận 1, TP.HCM</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2024 HandCraft Market. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function updateQuantity(itemId, change) {
+            const input = document.getElementById(`qty-${itemId}`);
+            const currentValue = parseInt(input.value);
+            const newValue = Math.max(1, Math.min(10, currentValue + change));
+            input.value = newValue;
+            updateTotal();
+        }
+
+        function removeItem(itemId) {
+            if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?')) {
+                // Remove item logic here
+                updateTotal();
+            }
+        }
+
+        function updateTotal() {
+            // Calculate and update total logic here
+            console.log('Updating total...');
+        }
+
+        function proceedToCheckout() {
+            document.getElementById('checkoutModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function placeOrder() {
+            // Validate form
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            const termsAccepted = document.querySelector('input[type="checkbox"]').checked;
+            
+            if (!termsAccepted) {
+                alert('Vui lòng đồng ý với điều khoản sử dụng');
+                return;
+            }
+            
+            // Process order
+            alert(`Đặt hàng thành công! Phương thức thanh toán: ${paymentMethod}`);
+            closeCheckout();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('checkoutModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCheckout();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HandCraft Market - Sàn thương mại sản phẩm handmade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-orange-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-2">
+                    <i class="fas fa-palette text-orange-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-gray-800">HandCraft Market</span>
+                </a>
+                
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-lg mx-8">
+                    <div class="relative w-full">
+                        <input type="text" placeholder="Tìm kiếm sản phẩm handmade..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        <button class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-orange-600 text-white px-4 py-1 rounded-md hover:bg-orange-700 transition-colors">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden lg:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-orange-600 transition-colors">Trang chủ</a>
+                    <a href="product.html" class="text-gray-700 hover:text-orange-600 transition-colors">Sản phẩm</a>
+                    <a href="shop_dashboard.html" class="text-gray-700 hover:text-orange-600 transition-colors">Bán hàng</a>
+                    <div class="flex items-center space-x-4">
+                        <a href="cart.html" class="relative text-gray-700 hover:text-orange-600 transition-colors">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                            <span class="absolute -top-2 -right-2 bg-orange-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </a>
+                        <a href="profile.html" class="text-gray-700 hover:text-orange-600 transition-colors">
+                            <i class="fas fa-user text-xl"></i>
+                        </a>
+                        <a href="login.html" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">Đăng nhập</a>
+                    </div>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t">
+            <div class="container mx-auto px-4 py-4">
+                <div class="mb-4">
+                    <input type="text" placeholder="Tìm kiếm..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                </div>
+                <nav class="space-y-2">
+                    <a href="index.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Trang chủ</a>
+                    <a href="product.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Sản phẩm</a>
+                    <a href="shop_dashboard.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Bán hàng</a>
+                    <a href="cart.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Giỏ hàng (3)</a>
+                    <a href="profile.html" class="block py-2 text-gray-700 hover:text-orange-600 transition-colors">Tài khoản</a>
+                    <a href="login.html" class="block py-2 text-orange-600 font-semibold">Đăng nhập</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-r from-orange-400 to-orange-600 text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="text-center lg:text-left">
+                    <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Khám phá thế giới <span class="text-yellow-300">Handmade</span></h1>
+                    <p class="text-lg md:text-xl mb-6 opacity-90">Nơi kết nối những người thợ thủ công tài năng với khách hàng yêu thích sản phẩm độc đáo, chất lượng cao</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="product.html" class="bg-white text-orange-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors text-center">
+                            Mua sắm ngay
+                        </a>
+                        <a href="shop_dashboard.html" class="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-orange-600 transition-colors text-center">
+                            Trở thành người bán
+                        </a>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=500&h=400&fit=crop" alt="Handmade products" class="rounded-lg shadow-2xl w-full max-w-md">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-12 md:py-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">Danh mục sản phẩm</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Khám phá các danh mục sản phẩm handmade đa dạng từ trang sức, đồ trang trí đến quà tặng độc đáo</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
+                <a href="product.html?category=jewelry" class="bg-white rounded-lg shadow-md p-4 md:p-6 text-center hover:shadow-lg transition-shadow cursor-pointer">
+                    <i class="fas fa-gem text-3xl md:text-4xl text-orange-600 mb-3"></i>
+                    <h3 class="font-semibold text-gray-800 text-sm md:text-base">Trang sức</h3>
+                    <p class="text-xs md:text-sm text-gray-500 mt-1">245 sản phẩm</p>
+                </a>
+                
+                <a href="product.html?category=bags" class="bg-white rounded-lg shadow-md p-4 md:p-6 text-center hover:shadow-lg transition-shadow cursor-pointer">
+                    <i class="fas fa-shopping-bag text-3xl md:text-4xl text-orange-600 mb-3"></i>
+                    <h3 class="font-semibold text-gray-800 text-sm md:text-base">Túi xách</h3>
+                    <p class="text-xs md:text-sm text-gray-500 mt-1">189 sản phẩm</p>
+                </a>
+                
+                <a href="product.html?category=painting" class="bg-white rounded-lg shadow-md p-4 md:p-6 text-center hover:shadow-lg transition-shadow cursor-pointer">
+                    <i class="fas fa-palette text-3xl md:text-4xl text-orange-600 mb-3"></i>
+                    <h3 class="font-semibold text-gray-800 text-sm md:text-base">Tranh vẽ</h3>
+                    <p class="text-xs md:text-sm text-gray-500 mt-1">156 sản phẩm</p>
+                </a>
+                
+                <a href="product.html?category=decor" class="bg-white rounded-lg shadow-md p-4 md:p-6 text-center hover:shadow-lg transition-shadow cursor-pointer">
+                    <i class="fas fa-home text-3xl md:text-4xl text-orange-600 mb-3"></i>
+                    <h3 class="font-semibold text-gray-800 text-sm md:text-base">Đồ trang trí</h3>
+                    <p class="text-xs md:text-sm text-gray-500 mt-1">298 sản phẩm</p>
+                </a>
+                
+                <a href="product.html?category=fashion" class="bg-white rounded-lg shadow-md p-4 md:p-6 text-center hover:shadow-lg transition-shadow cursor-pointer">
+                    <i class="fas fa-tshirt text-3xl md:text-4xl text-orange-600 mb-3"></i>
+                    <h3 class="font-semibold text-gray-800 text-sm md:text-base">Thời trang</h3>
+                    <p class="text-xs md:text-sm text-gray-500 mt-1">167 sản phẩm</p>
+                </a>
+                
+                <a href="product.html?category=gifts" class="bg-white rounded-lg shadow-md p-4 md:p-6 text-center hover:shadow-lg transition-shadow cursor-pointer">
+                    <i class="fas fa-gift text-3xl md:text-4xl text-orange-600 mb-3"></i>
+                    <h3 class="font-semibold text-gray-800 text-sm md:text-base">Quà tặng</h3>
+                    <p class="text-xs md:text-sm text-gray-500 mt-1">134 sản phẩm</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-12 md:py-16 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">Sản phẩm nổi bật</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Những sản phẩm handmade được yêu thích nhất từ các nghệ nhân tài năng</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="product_detail.html" class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&h=200&fit=crop" alt="Handmade bracelet" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 left-2 bg-orange-600 text-white px-2 py-1 rounded text-xs font-semibold">Bán chạy</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">Vòng tay đá tự nhiên</h3>
+                        <p class="text-sm text-gray-600 mb-2">Vòng tay handmade từ đá thạch anh</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-orange-600">299.000đ</span>
+                            <div class="flex items-center text-yellow-500">
+                                <i class="fas fa-star text-xs"></i>
+                                <span class="text-sm text-gray-600 ml-1">4.8 (24)</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Bởi: Jewelry House</p>
+                    </div>
+                </a>
+                
+                <a href="product_detail.html" class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&h=200&fit=crop" alt="Handmade bag" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 left-2 bg-green-600 text-white px-2 py-1 rounded text-xs font-semibold">Mới</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">Túi xách da thủ công</h3>
+                        <p class="text-sm text-gray-600 mb-2">Túi da bò thật 100% handmade</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-orange-600">1.250.000đ</span>
+                            <div class="flex items-center text-yellow-500">
+                                <i class="fas fa-star text-xs"></i>
+                                <span class="text-sm text-gray-600 ml-1">4.9 (18)</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Bởi: Leather Craft</p>
+                    </div>
+                </a>
+                
+                <a href="product_detail.html" class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=200&fit=crop" alt="Handmade painting" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">Tranh sơn dầu phong cảnh</h3>
+                        <p class="text-sm text-gray-600 mb-2">Tranh vẽ tay phong cảnh thiên nhiên</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-orange-600">850.000đ</span>
+                            <div class="flex items-center text-yellow-500">
+                                <i class="fas fa-star text-xs"></i>
+                                <span class="text-sm text-gray-600 ml-1">4.7 (12)</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Bởi: Art Studio</p>
+                    </div>
+                </a>
+                
+                <a href="product_detail.html" class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=200&fit=crop" alt="Handmade decoration" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">Đèn trang trí macrame</h3>
+                        <p class="text-sm text-gray-600 mb-2">Đèn handmade từ sợi cotton</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-orange-600">450.000đ</span>
+                            <div class="flex items-center text-yellow-500">
+                                <i class="fas fa-star text-xs"></i>
+                                <span class="text-sm text-gray-600 ml-1">4.6 (8)</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Bởi: Home Decor</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="text-center mt-8">
+                <a href="product.html" class="bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-orange-700 transition-colors inline-block">
+                    Xem tất cả sản phẩm
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Sellers -->
+    <section class="py-12 md:py-16 bg-orange-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">Cửa hàng nổi bật</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Những người bán uy tín với sản phẩm chất lượng cao và dịch vụ tốt nhất</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Seller avatar" class="w-16 h-16 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="font-semibold text-gray-800 mb-2">Jewelry House</h3>
+                    <p class="text-sm text-gray-600 mb-3">Chuyên trang sức handmade cao cấp</p>
+                    <div class="flex items-center justify-center mb-3">
+                        <div class="flex text-yellow-500 mr-2">
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                        </div>
+                        <span class="text-sm text-gray-600">4.9 (156 đánh giá)</span>
+                    </div>
+                    <div class="text-sm text-gray-500 mb-4">
+                        <span class="block">89 sản phẩm</span>
+                        <span class="block">Tham gia: 2 năm</span>
+                    </div>
+                    <button class="bg-orange-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-orange-700 transition-colors">
+                        Xem cửa hàng
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616c9c8b7d4?w=80&h=80&fit=crop&crop=face" alt="Seller avatar" class="w-16 h-16 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="font-semibold text-gray-800 mb-2">Leather Craft</h3>
+                    <p class="text-sm text-gray-600 mb-3">Đồ da thủ công chất lượng cao</p>
+                    <div class="flex items-center justify-center mb-3">
+                        <div class="flex text-yellow-500 mr-2">
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                        </div>
+                        <span class="text-sm text-gray-600">4.8 (203 đánh giá)</span>
+                    </div>
+                    <div class="text-sm text-gray-500 mb-4">
+                        <span class="block">67 sản phẩm</span>
+                        <span class="block">Tham gia: 3 năm</span>
+                    </div>
+                    <button class="bg-orange-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-orange-700 transition-colors">
+                        Xem cửa hàng
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="Seller avatar" class="w-16 h-16 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="font-semibold text-gray-800 mb-2">Art Studio</h3>
+                    <p class="text-sm text-gray-600 mb-3">Tranh vẽ và đồ nghệ thuật handmade</p>
+                    <div class="flex items-center justify-center mb-3">
+                        <div class="flex text-yellow-500 mr-2">
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                        </div>
+                        <span class="text-sm text-gray-600">4.7 (98 đánh giá)</span>
+                    </div>
+                    <div class="text-sm text-gray-500 mb-4">
+                        <span class="block">45 sản phẩm</span>
+                        <span class="block">Tham gia: 1 năm</span>
+                    </div>
+                    <button class="bg-orange-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-orange-700 transition-colors">
+                        Xem cửa hàng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-12 md:py-16 bg-gray-800 text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Đăng ký nhận tin tức</h2>
+            <p class="text-gray-300 mb-6 max-w-2xl mx-auto">Nhận thông báo về sản phẩm mới, ưu đãi đặc biệt và các sự kiện thú vị từ cộng đồng handmade</p>
+            <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Nhập email của bạn" class="flex-1 px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                <button class="bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-700 transition-colors">
+                    Đăng ký
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-palette text-orange-600 text-2xl"></i>
+                        <span class="text-xl font-bold">HandCraft Market</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Sàn thương mại điện tử hàng đầu cho các sản phẩm handmade chất lượng cao tại Việt Nam.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-orange-600 transition-colors">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-orange-600 transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-orange-600 transition-colors">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Mua sắm</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Trang sức</a></li>
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Túi xách</a></li>
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Tranh vẽ</a></li>
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Đồ trang trí</a></li>
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Thời trang</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Hỗ trợ</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Trung tâm trợ giúp</a></li>
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Chính sách đổi trả</a></li>
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Hướng dẫn thanh toán</a></li>
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Liên hệ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Người bán</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Đăng ký bán hàng</a></li>
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Trung tâm người bán</a></li>
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Chính sách bán hàng</a></li>
+                        <li><a href="#" class="hover:text-orange-600 transition-colors">Hướng dẫn đăng sản phẩm</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 HandCraft Market. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
